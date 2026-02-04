@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واش مقلقا؟</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #90ee90, #32cd32);
+            color: black;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        #question, #newQuestion {
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        
+        #message {
+            font-size: 24px;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(144, 238, 144, 0.3);
+        }
+        
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            margin: 8px;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            border: none;
+            border-radius: 25px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        .options button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #FF6B6B, #EE5A5A);
+        }
+        
+        .options button:nth-child(2) {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+        
+        .options button:nth-child(3) {
+            background: linear-gradient(135deg, #9B59B6, #8E44AD);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .initial-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        #buttonLa {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        #buttonAh {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .emoji {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji" id="emoji">🤔</div>
+        <div id="question">واش مقلقا؟</div>
+        <div id="newQuestion" class="hidden">شنو بغيتي باش ماتبقاي مقلقا؟</div>
+        <div id="message" class="hidden" aria-live="polite"></div>
+        
+        <div class="initial-buttons" id="initialButtons">
+            <button id="buttonLa">😊</button>
+            <button id="buttonAh">😤</button>
+        </div>
+
+        <div class="options hidden" id="options">
+            <button id="buttonIphone">📱 iPhone 17</button>
+            <button id="buttonGold">💰 ذهب</button>
+            <button id="buttonKhimar">🧕 الخيمار</button>
+        </div>
+        
+        <button id="resetBtn" class="hidden">🔄 رجع من الأول</button>
+    </div>
+
+    <script>
+        const elements = {
+            message: document.getElementById('message'),
+            question: document.getElementById('question'),
+            newQuestion: document.getElementById('newQuestion'),
+            options: document.getElementById('options'),
+            initialButtons: document.getElementById('initialButtons'),
+            emoji: document.getElementById('emoji'),
+            resetBtn: document.getElementById('resetBtn')
+        };
+
+        function showMessage(text, emojiChar) {
+            elements.message.textContent = text;
+            elements.message.classList.remove('hidden');
+            elements.emoji.textContent = emojiChar;
+            elements.resetBtn.classList.remove('hidden');
+        }
+
+        function reset() {
+            elements.question.classList.remove('hidden');
+            elements.newQuestion.classList.add('hidden');
+            elements.message.classList.add('hidden');
+            elements.options.classList.add('hidden');
+            elements.initialButtons.classList.remove('hidden');
+            elements.resetBtn.classList.add('hidden');
+            elements.emoji.textContent = '🤔';
+        }
+
+        document.getElementById('buttonLa').addEventListener('click', () => {
+            elements.question.classList.add('hidden');
+            elements.initialButtons.classList.add('hidden');
+            showMessage('الحمد لله! عاما نبغيك ديما فرحانة 💚', '😄');
+        });
+
+        document.getElementById('buttonAh').addEventListener('click', () => {
+            elements.question.classList.add('hidden');
+            elements.initialButtons.classList.add('hidden');
+            elements.newQuestion.classList.remove('hidden');
+            elements.options.classList.remove('hidden');
+            elements.emoji.textContent = '🤷';
+        });
+
+        document.getElementById('buttonIphone').addEventListener('click', () => {
+            elements.newQuestion.classList.add('hidden');
+            elements.options.classList.add('hidden');
+            showMessage('ماحشمتيش! جمعي مالك غيتها أنا 😅', '📱');
+        });
+
+        document.getElementById('buttonGold').addEventListener('click', () => {
+            elements.newQuestion.classList.add('hidden');
+            elements.options.classList.add('hidden');
+            showMessage('حتى يهبط الثمن ونشريه لك 💰', '💎');
+        });
+
+        document.getElementById('buttonKhimar').addEventListener('click', () => {
+            elements.newQuestion.classList.add('hidden');
+            elements.options.classList.add('hidden');
+            showMessage('هاكا نبغيك! جاتك على راسك 🫶', '🥰');
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', reset);
+    </script>
+</body>
+</html>
